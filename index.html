@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/nocturne-928349c6-a894-42cc-80cf-9a6aca802686/styles.css">
+  <link rel="stylesheet" href="fonts/phosphor-regular.css">
+  <link rel="stylesheet" href="fonts/phosphor-fill.css">
+  <script src="_ds/nocturne-928349c6-a894-42cc-80cf-9a6aca802686/_ds_bundle.js"></script>
+  <script src="content.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; overflow-x: hidden; }
+    @keyframes sd-drive { 0% { transform: translate3d(-38vw, 0, 0); } 100% { transform: translate3d(112vw, 0, 0); } }
+    @keyframes sd-road { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-120px,0,0); } }
+    @keyframes sd-bob { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.25deg); } 50% { transform: translate3d(0, -5px, 0) rotate(0.25deg); } }
+    @keyframes sd-dot { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+    @keyframes sd-rise { from { opacity: 0; transform: translate3d(0, 20px, 0); } to { opacity: 1; transform: none; } }
+    @keyframes sd-glide { from { opacity: 0; transform: translate3d(0, 14px, 0) scale(1.02); } to { opacity: 1; transform: none; } }
+    @keyframes sd-marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+    @media (max-width: 640px) {
+      header { gap: var(--space-3) !important; padding-left: var(--space-4) !important; padding-right: var(--space-4) !important; }
+      [data-sd-callbtn] .sd-num { display: none; }
+      [data-sd-callbtn] { padding: 9px !important; }
+      [data-sd-service] { grid-template-columns: 40px 1fr !important; gap: var(--space-1) var(--space-4) !important; }
+      [data-sd-service] [data-sd-desc] { grid-column: 2 / 3; }
+      [data-sd-service] [data-sd-call] { display: none !important; }
+    }
+    @keyframes sd-kb { 0% { transform: scale(1.02) translate3d(1.5%, 0, 0); } 100% { transform: scale(1.11) translate3d(-3%, -1%, 0); } }
+    @keyframes sd-beacon { 0%, 100% { opacity: .16; transform: scale(.9); } 50% { opacity: .48; transform: scale(1.08); } }
+    @keyframes sd-streak { 0% { transform: translate3d(110%,0,0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translate3d(-130%,0,0); opacity: 0; } }
+    a:hover { color: var(--color-accent-300); }
+    /* Žuta paleta — akcenat prebačen sa plave na žutu (boja šlepera) */
+    :root {
+      --color-accent: #f5b301;
+      --color-accent-100: #fff8e6; --color-accent-200: #fbe4a3; --color-accent-300: #f8d268;
+      --color-accent-400: #f5bd2e; --color-accent-500: #f0a500; --color-accent-600: #c5850a;
+      --color-accent-700: #8f5f08; --color-accent-800: #5c3d06; --color-accent-900: #3a2704;
+      --color-accent-2-100: #fff8e6; --color-accent-2-200: #fbe4a3; --color-accent-2-300: #f8d268;
+      --color-accent-2-400: #f5bd2e; --color-accent-2-500: #f0a500; --color-accent-2-600: #c5850a;
+      --color-accent-2-700: #8f5f08; --color-accent-2-800: #5c3d06; --color-accent-2-900: #3a2704;
+      --color-section: #2a2205; --color-section-glow: #4a3a09; --color-section-ghost: #6e5511;
+    }
+  </style>
+</helmet>
+
+<div style="background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); position: relative; overflow: hidden">
+
+  <header style="position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: var(--space-6); padding: var(--space-4) clamp(var(--space-6), 4vw, calc(var(--space-8) * 2)); background: color-mix(in srgb, var(--color-bg) 88%, transparent); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--color-divider)">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--color-text); margin-right: auto">
+      <span style="width: 30px; height: 30px; border-radius: var(--radius-sm); display: grid; place-items: center; background: color-mix(in srgb, var(--color-accent) 22%, transparent); color: var(--color-accent-200)"><i class="ph ph-truck" style="font-size: 17px"></i></span>
+      <span style="font-family: var(--font-heading); font-weight: 500; font-size: 18px; letter-spacing: -0.01em">Šlepadžija</span>
+    </a>
+    <nav style="display: none; gap: var(--space-6); font-size: 14px" data-sd-nav="1">
+      <a href="#usluge" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">{{ t.nav.services }}</a>
+      <a href="#pokrivenost" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">{{ t.nav.coverage }}</a>
+      <a href="#galerija" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">{{ t.gallery.kicker }}</a>
+      <a href="#pitanja" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">{{ t.nav.faq }}</a>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 2px">
+      <sc-for list="{{ langButtons }}" as="l" hint-placeholder-count="4">
+        <button type="button" onClick="{{ l.onClick }}" style="cursor: pointer; background: transparent; border: 0; border-bottom: 1px solid {{ l.line }}; color: {{ l.fg }}; font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.1em; padding: 4px 7px">{{ l.label }}</button>
+      </sc-for>
+    </div>
+    <a data-sd-callbtn class="btn btn-primary" href="tel:+38163444094" style="gap: 8px; white-space: nowrap; padding: 9px 14px"><i class="ph ph-phone-call" style="font-size: 17px"></i><span class="sd-num">{{ SD.phone }}</span></a>
+  </header>
+
+  <section id="top" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; border-bottom: 1px solid var(--color-divider)">
+    <div style="position: absolute; inset: 0; overflow: hidden">
+      <img src="img/kamion16.jpg" alt="Šlep služba Beograd" style="width: 100%; height: 100%; object-fit: cover; object-position: 52% 58%; filter: saturate(0.92) contrast(1.06) brightness(0.72); animation: sd-kb 34s ease-in-out infinite alternate">
+    </div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--color-bg) 88%, transparent) 0%, color-mix(in srgb, var(--color-bg) 42%, transparent) 34%, color-mix(in srgb, var(--color-bg) 78%, transparent) 68%, var(--color-bg) 100%)"></div>
+    <div style="position: absolute; inset: 0; background: radial-gradient(120% 80% at 8% 100%, color-mix(in srgb, var(--color-bg) 92%, transparent) 0%, transparent 62%)"></div>
+    <div style="position: absolute; left: 12%; top: 20%; width: 42vw; height: 42vw; max-width: 620px; max-height: 620px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 30%, transparent) 0%, transparent 66%); filter: blur(30px); animation: sd-beacon 3.6s ease-in-out infinite; pointer-events: none"></div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 30%; height: 2px; width: 34%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 70%, transparent), transparent); animation: sd-streak 4.2s linear infinite; pointer-events: none"></div>
+    <div style="position: absolute; left: 0; right: 0; bottom: 24%; height: 1px; width: 22%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-neutral-200) 55%, transparent), transparent); animation: sd-streak 3.1s linear infinite 1.4s; pointer-events: none"></div>
+
+    <div style="position: relative; z-index: 2; width: 100%; max-width: 1280px; margin: 0 auto; padding: calc(var(--space-8) * 5) clamp(var(--space-6), 4vw, calc(var(--space-8) * 2)) calc(var(--space-8) * 3)">
+      <div style="display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px; border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent); border-radius: 999px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; color: var(--color-accent-200); background: color-mix(in srgb, var(--color-bg) 55%, transparent); animation: sd-rise .7s ease both">
+        <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); animation: sd-dot 1.6s ease-in-out infinite"></span>
+        <span>{{ t.hero.kicker }}</span>
+      </div>
+      <h1 style="font-size: clamp(46px, 8vw, 110px); line-height: 0.94; letter-spacing: -0.035em; font-weight: 500; margin: var(--space-6) 0 0; max-width: 15ch; text-wrap: balance; animation: sd-rise .8s ease both .06s">
+        <span style="display: block; color: color-mix(in srgb, var(--color-text) 90%, transparent)">{{ t.hero.h1a }}</span>
+        <span style="display: block; color: var(--color-accent-300)">{{ t.hero.h1b }}</span>
+      </h1>
+      <p style="max-width: 52ch; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.55; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: var(--space-6) 0 0; text-wrap: pretty; animation: sd-rise .8s ease both .12s">{{ t.hero.sub }}</p>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: calc(var(--space-8) * 1.4); animation: sd-rise .8s ease both .18s">
+        <a href="tel:+38163444094" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-heading); font-weight: 500; font-size: clamp(16px, 1.6vw, 19px); color: var(--color-bg); background: var(--color-accent-300); border-radius: var(--radius-md); padding: 15px 24px; white-space: nowrap; box-shadow: 0 10px 32px color-mix(in srgb, var(--color-accent) 30%, transparent)"><i class="ph-fill ph-phone-call" style="font-size: 21px"></i><span>{{ t.hero.call }}</span></a>
+        <a href="https://wa.me/+38163444094" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-heading); font-weight: 500; font-size: clamp(16px, 1.6vw, 19px); color: var(--color-text); border: 1px solid color-mix(in srgb, var(--color-text) 32%, transparent); border-radius: var(--radius-md); padding: 15px 24px; white-space: nowrap; background: color-mix(in srgb, var(--color-bg) 55%, transparent)" style-hover="border-color: var(--color-accent); color: var(--color-accent-200)"><i class="ph ph-whatsapp-logo" style="font-size: 21px"></i><span>WhatsApp</span></a>
+        <div style="display: flex; flex-direction: column; gap: 2px; padding-left: var(--space-4); border-left: 1px solid var(--color-divider)">
+          <span style="font-family: var(--font-heading); font-size: clamp(15px, 1.5vw, 18px); color: var(--color-text)">{{ t.hero.price }}</span>
+          <span style="font-size: 12px; color: color-mix(in srgb, var(--color-text) 60%, transparent)">{{ t.hero.note }}</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: calc(var(--space-8) * 1.5); animation: sd-rise .8s ease both .24s">
+        <sc-for list="{{ t.badges }}" as="b" hint-placeholder-count="4">
+          <span style="display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 12px; letter-spacing: 0.04em; color: color-mix(in srgb, var(--color-text) 74%, transparent); padding: 7px 13px; border-radius: 999px; background: color-mix(in srgb, var(--color-surface) 66%, transparent); box-shadow: inset 0 0 0 1px var(--color-divider)"><i class="ph ph-check" style="font-size: 13px; color: var(--color-accent)"></i>{{ b }}</span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-sd-stats="1" style="background: var(--color-section); background-image: radial-gradient(80% 130% at 50% 0%, var(--color-section-glow) 0%, transparent 62%)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: calc(var(--space-8) * 2.6) clamp(var(--space-6), 4vw, calc(var(--space-8) * 2)); display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-8) var(--space-6)">
+      <sc-for list="{{ statsView }}" as="s" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-3)">
+          <div style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(42px, 5.2vw, 68px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--color-accent-200)">{{ s.v }}</div>
+          <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 66%, transparent)">{{ s.l }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="usluge" style="max-width: 1280px; margin: 0 auto; padding: calc(var(--space-8) * 4) clamp(var(--space-6), 4vw, calc(var(--space-8) * 2))">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8); align-items: end; margin-bottom: calc(var(--space-8) * 2)">
+      <div>
+        <div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent)">{{ t.services.kicker }}</div>
+        <h2 style="font-size: clamp(30px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.03em; margin: var(--space-4) 0 0; max-width: 20ch; text-wrap: balance">{{ t.services.title }}</h2>
+      </div>
+      <p style="margin: 0; max-width: 44ch; font-size: 16px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 66%, transparent)">{{ t.services.intro }}</p>
+    </div>
+
+    <sc-for list="{{ t.services.items }}" as="s" hint-placeholder-count="7">
+      <div data-sd-service style="display: grid; grid-template-columns: 64px minmax(180px, 1fr) minmax(220px, 1.6fr) 28px; align-items: center; gap: var(--space-6); padding: var(--space-8) var(--space-4); border-top: 1px solid var(--color-divider)" style-hover="background: color-mix(in srgb, var(--color-surface) 60%, transparent)">
+        <span style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.14em; color: var(--color-accent)">{{ s.n }}</span>
+        <h3 style="margin: 0; font-size: clamp(19px, 2vw, 26px); letter-spacing: -0.02em; line-height: 1.15">{{ s.name }}</h3>
+        <p data-sd-desc style="margin: 0; font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 62%, transparent); text-wrap: pretty">{{ s.desc }}</p>
+        <a data-sd-call href="tel:+38163444094" aria-label="{{ t.hero.call }}" style="justify-self: end; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: color-mix(in srgb, var(--color-text) 45%, transparent); text-decoration: none" style-hover="color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 14%, transparent)"><i class="ph ph-arrow-right" style="font-size: 15px"></i></a>
+      </div>
+    </sc-for>
+    <div style="border-top: 1px solid var(--color-divider); display: flex; flex-wrap: wrap; gap: var(--space-2); padding-top: var(--space-8)">
+      <sc-for list="{{ t.services.chips }}" as="c" hint-placeholder-count="12">
+        <span style="font-size: 12px; padding: 5px 11px; border-radius: var(--radius-sm); background: var(--color-surface); color: color-mix(in srgb, var(--color-text) 72%, transparent)">{{ c }}</span>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="position: relative; border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider); overflow: hidden">
+    <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr))">
+      <div style="position: relative; min-height: 400px">
+        <img src="img/kamion42.jpg" alt="Šlepanje automobila" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: saturate(0.8) brightness(0.72)">
+        <div style="position: absolute; inset: 0; background: linear-gradient(255deg, var(--color-bg) 0%, transparent 58%)"></div>
+      </div>
+      <div style="padding: calc(var(--space-8) * 3.2) clamp(var(--space-6), 4vw, calc(var(--space-8) * 2))">
+        <div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent)">{{ t.always.kicker }}</div>
+        <h2 style="font-size: clamp(28px, 3.4vw, 44px); line-height: 1.06; letter-spacing: -0.03em; margin: var(--space-4) 0 0">{{ t.always.title }}</h2>
+        <p style="max-width: 44ch; font-size: 16px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: var(--space-6) 0 0; text-wrap: pretty">{{ t.always.body }}</p>
+        <p style="max-width: 44ch; font-family: var(--font-heading); font-size: clamp(17px, 1.7vw, 20px); line-height: 1.45; color: var(--color-accent-300); margin: var(--space-8) 0 0">{{ t.always.point }}</p>
+        <div style="display: flex; align-items: baseline; gap: var(--space-6); flex-wrap: wrap; margin-top: calc(var(--space-8) * 1.5)">
+          <span style="font-family: var(--font-heading); font-size: clamp(44px, 6vw, 76px); line-height: 0.9; letter-spacing: -0.05em">00–24</span>
+          <a href="tel:+38163444094" style="font-family: var(--font-heading); font-size: clamp(19px, 2vw, 26px); color: var(--color-text); text-decoration: none; border-bottom: 1px solid var(--color-accent); padding-bottom: 4px">{{ SD.phone }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pokrivenost" style="max-width: 1280px; margin: 0 auto; padding: calc(var(--space-8) * 4) clamp(var(--space-6), 4vw, calc(var(--space-8) * 2))">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: calc(var(--space-8) * 2)">
+      <div>
+        <div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent)">{{ t.coverage.kicker }}</div>
+        <h2 style="font-size: clamp(28px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.03em; margin: var(--space-4) 0 0; text-wrap: balance">{{ t.coverage.title }}</h2>
+        <p style="max-width: 42ch; font-size: 16px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: var(--space-6) 0 0; text-wrap: pretty">{{ t.coverage.body }}</p>
+        <a href="tel:+38163444094" class="btn btn-primary" style="margin-top: var(--space-8); font-size: 16px; padding: 13px 20px; gap: 9px; white-space: nowrap"><i class="ph ph-phone-call" style="font-size: 18px"></i>{{ t.contact.call }}</a>
+      </div>
+      <div style="padding: var(--space-8); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm)">
+        <div style="border-radius: var(--radius-md); overflow: hidden; margin-bottom: var(--space-6); box-shadow: inset 0 0 0 1px var(--color-divider)">
+          <iframe title="Mapa pokrivenosti — Beograd" src="https://www.google.com/maps?q=Beograd,+Srbija&z=10&output=embed" loading="lazy" style="width: 100%; height: 230px; border: 0; display: block; filter: invert(0.92) hue-rotate(180deg) saturate(0.8) contrast(0.95)"></iframe>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 55%, transparent); margin-bottom: var(--space-6)">
+          <i class="ph ph-map-pin" style="font-size: 15px; color: var(--color-accent)"></i>Beograd
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
+          <sc-for list="{{ t.coverage.areas }}" as="a" hint-placeholder-count="20">
+            <span style="font-size: 13px; padding: 6px 12px; border-radius: 999px; color: color-mix(in srgb, var(--color-text) 84%, transparent); box-shadow: inset 0 0 0 1px var(--color-divider)" style-hover="box-shadow: inset 0 0 0 1px var(--color-accent); color: var(--color-accent-200)">{{ a }}</span>
+          </sc-for>
+        </div>
+        <p style="margin: var(--space-6) 0 0; font-size: 13px; color: color-mix(in srgb, var(--color-text) 50%, transparent)">{{ t.coverage.more }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="galerija" style="padding: 0 0 calc(var(--space-8) * 4)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(var(--space-6), 4vw, calc(var(--space-8) * 2)); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-6)">
+      <div>
+        <div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent)">{{ t.gallery.kicker }}</div>
+        <h2 style="font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -0.03em; margin: var(--space-4) 0 0">{{ t.gallery.title }}</h2>
+      </div>
+      <p style="margin: 0; max-width: 38ch; font-size: 15px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 60%, transparent)">{{ t.gallery.body }}</p>
+    </div>
+    <div style="margin-top: calc(var(--space-8) * 1.6); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent)">
+      <div style="display: flex; gap: var(--space-4); width: max-content; padding: var(--space-2) 0; animation: sd-marquee 50s linear infinite" style-hover="animation-play-state: paused">
+        <sc-for list="{{ galleryLoop }}" as="g">
+          <button type="button" onClick="{{ g.onClick }}" style="flex: none; padding: 0; border: 0; cursor: zoom-in; width: clamp(260px, 28vw, 380px); aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); box-shadow: var(--shadow-sm)">
+            <div style="width: 100%; height: 100%; background-image: url({{ g.src }}); background-size: cover; background-position: center; filter: saturate(0.88) brightness(0.86); transition: filter .4s ease" style-hover="filter: saturate(1) brightness(1)"></div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-top: 1px solid var(--color-divider)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: calc(var(--space-8) * 4) clamp(var(--space-6), 4vw, calc(var(--space-8) * 2))">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-6)">
+        <div>
+          <div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent)">{{ t.reviews.kicker }}</div>
+          <h2 style="font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -0.03em; margin: var(--space-4) 0 0">{{ t.reviews.title }}</h2>
+        </div>
+        <span style="font-size: 12px; color: var(--color-accent-300); border: 1px dashed color-mix(in srgb, var(--color-accent) 50%, transparent); border-radius: var(--radius-md); padding: 7px 12px">{{ t.reviews.note }}</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1px; margin-top: calc(var(--space-8) * 1.8); background: var(--color-divider)">
+        <sc-for list="{{ t.reviews.items }}" as="r" hint-placeholder-count="3">
+          <article style="background: var(--color-bg); padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4)">
+            <i class="ph-fill ph-quotes" style="font-size: 22px; color: var(--color-accent)"></i>
+            <p style="margin: 0; font-size: 17px; line-height: 1.5; color: color-mix(in srgb, var(--color-text) 86%, transparent); text-wrap: pretty">{{ r.text }}</p>
+            <div style="display: flex; gap: 3px; color: var(--color-accent); margin-top: auto">
+              <sc-for list="{{ stars }}" as="s" hint-placeholder-count="5">
+                <i class="ph-fill ph-star" style="font-size: 13px"></i>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-family: var(--font-heading); font-size: 14px">{{ r.name }}</span>
+              <span style="font-size: 12px; color: color-mix(in srgb, var(--color-text) 50%, transparent)">{{ r.meta }}</span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="pitanja" style="border-top: 1px solid var(--color-divider)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: calc(var(--space-8) * 4) clamp(var(--space-6), 4vw, calc(var(--space-8) * 2)); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: calc(var(--space-8) * 2)">
+      <div>
+        <div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent)">{{ t.faq.kicker }}</div>
+        <h2 style="font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -0.03em; margin: var(--space-4) 0 0; max-width: 18ch; text-wrap: balance">{{ t.faq.title }}</h2>
+        <p style="margin: var(--space-6) 0 0; max-width: 40ch; font-size: 15px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 62%, transparent)">{{ t.about.body }}</p>
+      </div>
+      <div>
+        <sc-for list="{{ faqItems }}" as="f" hint-placeholder-count="5">
+          <div style="border-bottom: 1px solid var(--color-divider)">
+            <button type="button" onClick="{{ f.onClick }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding: var(--space-6) 0; background: transparent; border: 0; cursor: pointer; text-align: left; color: {{ f.color }}; font-family: var(--font-heading); font-weight: 500; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.3">
+              <span>{{ f.q }}</span>
+              <i class="{{ f.icon }}" style="font-size: 18px; color: var(--color-accent); flex: none"></i>
+            </button>
+            <sc-if value="{{ f.open }}" hint-placeholder-val="{{ true }}">
+              <p style="margin: 0; padding: 0 0 var(--space-8); max-width: 56ch; font-size: 15px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-wrap: pretty">{{ f.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" style="background: var(--color-section); background-image: radial-gradient(70% 120% at 50% 0%, var(--color-section-glow) 0%, transparent 66%)">
+    <div style="max-width: 900px; margin: 0 auto; padding: calc(var(--space-8) * 5) clamp(var(--space-6), 4vw, calc(var(--space-8) * 2)); text-align: center">
+      <div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-200)">{{ t.contact.kicker }}</div>
+      <h2 style="font-size: clamp(32px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.04em; margin: var(--space-4) auto 0; max-width: 20ch; text-wrap: balance">{{ t.contact.title }}</h2>
+      <p style="max-width: 46ch; margin: var(--space-6) auto 0; font-size: 17px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 78%, transparent)">{{ t.contact.body }}</p>
+      <a href="tel:+38163444094" style="display: block; font-family: var(--font-heading); font-weight: 500; font-size: clamp(32px, 6vw, 72px); letter-spacing: -0.04em; color: var(--color-text); text-decoration: none; margin: calc(var(--space-8) * 1.5) 0 0">{{ SD.phone }}</a>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); margin-top: calc(var(--space-8) * 1.4)">
+        <a href="tel:+38163444094" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-heading); font-size: 17px; color: var(--color-section); background: var(--color-accent-200); border-radius: var(--radius-md); padding: 14px 22px"><i class="ph-fill ph-phone-call" style="font-size: 19px"></i>{{ t.hero.call }}</a>
+        <a href="https://wa.me/+38163444094" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-heading); font-size: 17px; color: var(--color-text); border: 1px solid color-mix(in srgb, var(--color-text) 34%, transparent); border-radius: var(--radius-md); padding: 14px 22px" style-hover="border-color: var(--color-accent-200)"><i class="ph ph-whatsapp-logo" style="font-size: 19px"></i>WhatsApp</a>
+        <a href="viber://chat?number=%2B38163444094" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-heading); font-size: 17px; color: var(--color-text); border: 1px solid color-mix(in srgb, var(--color-text) 34%, transparent); border-radius: var(--radius-md); padding: 14px 22px" style-hover="border-color: var(--color-accent-200)"><i class="ph ph-chat-circle-dots" style="font-size: 19px"></i>Viber</a>
+      </div>
+      <div style="display: inline-flex; align-items: center; gap: 9px; margin-top: var(--space-8); font-size: 14px; color: color-mix(in srgb, var(--color-text) 66%, transparent)">
+        <i class="ph ph-clock" style="font-size: 16px"></i>{{ t.contact.hours }}
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="max-width: 1280px; margin: 0 auto; padding: calc(var(--space-8) * 2) clamp(var(--space-6), 4vw, calc(var(--space-8) * 2)); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-8)">
+      <div style="max-width: 34ch">
+        <div style="font-family: var(--font-heading); font-size: 17px">Šlepadžija</div>
+        <p style="margin: var(--space-3) 0 0; font-size: 13px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 55%, transparent)">{{ t.about.signature }}</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: color-mix(in srgb, var(--color-text) 66%, transparent)">
+        <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 42%, transparent)">{{ t.contact.company }}</span>
+        <a href="tel:+38163444094" style="color: inherit; text-decoration: none">{{ SD.phone }}</a>
+        <span>{{ t.contact.hours }}</span>
+        <span>Beograd, Srbija</span>
+      </div>
+      <div style="font-size: 12px; color: color-mix(in srgb, var(--color-text) 38%, transparent)">© 2026 Šlepadžija. {{ t.footer.rights }}</div>
+    </div>
+  </footer>
+
+  <div style="position: fixed; right: clamp(var(--space-4), 3vw, var(--space-8)); bottom: clamp(var(--space-4), 3vw, var(--space-8)); z-index: 70; display: flex; align-items: center; gap: var(--space-3)">
+    <a href="https://wa.me/+38163444094" aria-label="WhatsApp" style="width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; color: var(--color-text); background: color-mix(in srgb, var(--color-surface) 94%, transparent); box-shadow: var(--shadow-md)" style-hover="color: var(--color-accent-200)"><i class="ph ph-whatsapp-logo" style="font-size: 25px"></i></a>
+    <a href="tel:+38163444094" style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 20px; border-radius: 999px; text-decoration: none; font-family: var(--font-heading); font-size: 16px; white-space: nowrap; color: var(--color-bg); background: var(--color-accent-300); box-shadow: 0 12px 30px color-mix(in srgb, var(--color-accent) 38%, transparent)"><i class="ph-fill ph-phone-call" style="font-size: 22px"></i>{{ t.hero.call }}</a>
+  </div>
+
+  <sc-if value="{{ boxSrc }}">
+    <div onClick="{{ closeBox }}" style="position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: clamp(var(--space-6), 5vw, calc(var(--space-8) * 3)); background: color-mix(in srgb, var(--color-neutral-900) 82%, transparent); backdrop-filter: blur(10px); cursor: zoom-out">
+      <div style="width: 92vw; height: 84vh; background-image: url({{ boxSrc }}); background-size: contain; background-position: center; background-repeat: no-repeat; border-radius: var(--radius-lg)"></div>
+      <button type="button" onClick="{{ closeBox }}" aria-label="Zatvori" style="position: fixed; top: var(--space-8); right: var(--space-8); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--color-divider); background: var(--color-surface); color: var(--color-text); cursor: pointer; display: grid; place-items: center"><i class="ph ph-x" style="font-size: 20px"></i></button>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440}}">
+const PHOTOS = ["kamion16", "kamion42", "kamion10", "kombi", "motor", "kamion23", "kamion17", "stvari", "kamion19", "bmw", "audi", "slepkamion1"];
+
+class Component extends DCLogic {
+  state = { lang: "sr", faq: 0, box: -1, counts: [0, 0, 0, 0], statsDone: false };
+
+  componentDidMount() {
+    this._ready = () => this.forceUpdate();
+    window.addEventListener("sd-content", this._ready);
+    if (!window.SD) {
+      this._poll = setInterval(() => { if (window.SD) { clearInterval(this._poll); this.forceUpdate(); this._observeStats(); } }, 100);
+    } else {
+      this._observeStats();
+    }
+    this._key = (e) => { if (e.key === "Escape") this.setState({ box: -1 }); };
+    window.addEventListener("keydown", this._key);
+    this._media = window.matchMedia("(min-width: 980px)");
+    this._sync = () => {
+      document.querySelectorAll("[data-sd-nav]").forEach((n) => { n.style.display = this._media.matches ? "flex" : "none"; });
+    };
+    this._sync();
+    this._media.addEventListener("change", this._sync);
+  }
+
+  componentDidUpdate() { if (this._sync) this._sync(); }
+
+  componentWillUnmount() {
+    window.removeEventListener("sd-content", this._ready);
+    window.removeEventListener("keydown", this._key);
+    if (this._media) this._media.removeEventListener("change", this._sync);
+    clearInterval(this._poll);
+    clearTimeout(this._statsRetry);
+    cancelAnimationFrame(this._raf);
+    if (this._io) this._io.disconnect();
+  }
+
+  _parseStats() {
+    const SD = window.SD;
+    if (!SD) return null;
+    const st = (SD.byCode[this.state.lang] || SD.byCode.sr).stats;
+    return st.map((s) => {
+      const digits = (s.v.match(/\d/g) || []).join("");
+      const sep = s.v.replace(/\d/g, "");
+      return { target: parseInt(digits || "0", 10), sep: sep ? sep[0] : "", raw: s.v };
+    });
+  }
+
+  _fmt(n, sep) {
+    const s = String(n);
+    if (!sep || n < 1000) return s;
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  }
+
+  _observeStats() {
+    if (this._io) return;
+    const tryAttach = () => {
+      const el = document.querySelector("[data-sd-stats]");
+      if (!el) { this._statsRetry = setTimeout(tryAttach, 150); return; }
+      this._io = new IntersectionObserver((ents) => {
+        ents.forEach((e) => { if (e.isIntersecting && !this.state.statsDone) this._runStats(); });
+      }, { threshold: 0.35 });
+      this._io.observe(el);
+    };
+    tryAttach();
+  }
+
+  _runStats() {
+    const targets = this._parseStats();
+    if (!targets) return;
+    this.setState({ statsDone: true });
+    const dur = 1500, start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      this.setState({ counts: targets.map((t) => Math.round(t.target * e)) });
+      if (p < 1) this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+
+  renderVals() {
+    const SD = window.SD;
+    if (!SD) return {};
+    const t = SD.byCode[this.state.lang] || SD.byCode.sr;
+
+    return {
+      SD: SD,
+      t: t,
+      stars: [1, 2, 3, 4, 5],
+      langButtons: SD.langs.map((l) => ({
+        label: l.label,
+        line: l.code === this.state.lang ? "var(--color-accent)" : "transparent",
+        fg: l.code === this.state.lang ? "var(--color-accent-200)" : "color-mix(in srgb, var(--color-text) 55%, transparent)",
+        onClick: () => this.setState({ lang: l.code })
+      })),
+      statsView: (this._parseStats() || t.stats.map(() => ({}))).map((tg, i) => ({
+        v: this.state.statsDone ? this._fmt(this.state.counts[i] || 0, tg.sep) : "0",
+        l: t.stats[i] ? t.stats[i].l : ""
+      })),
+      galleryLoop: PHOTOS.concat(PHOTOS).map((n, i) => ({ src: "img/" + n + ".jpg", onClick: () => this.setState({ box: i % PHOTOS.length }) })),
+      faqItems: t.faq.items.map((f, i) => ({
+        q: f.q,
+        a: f.a,
+        open: this.state.faq === i,
+        icon: this.state.faq === i ? "ph ph-minus" : "ph ph-plus",
+        color: this.state.faq === i ? "var(--color-accent-200)" : "var(--color-text)",
+        onClick: () => this.setState({ faq: this.state.faq === i ? -1 : i })
+      })),
+      boxSrc: this.state.box >= 0 ? "img/" + PHOTOS[this.state.box] + ".jpg" : null,
+      closeBox: () => this.setState({ box: -1 })
+    };
+  }
+}
+
+</script>
+</body>
+</html>
